@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TradingToolkit</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0d0b14; color: #fff; margin: 0; padding: 16px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    button { padding: 10px 14px; border: 0; border-radius: 999px; background: #241d38; color: #fff; font-weight: 600; }
+    button.active { background: #6d4aff; }
+    .panel { display: none; background: #171324; padding: 16px; border-radius: 16px; }
+    .panel.active { display: block; }
+  </style>
+</head>
+<body>
+  <div class="tabs">
+    <button class="active" data-tab="calendar">Calendar</button>
+    <button data-tab="plan">Plan</button>
+    <button data-tab="portfolio">Portfolio</button>
+    <button data-tab="research">Research</button>
+    <button data-tab="backup">Backup</button>
+  </div>
+  <div id="calendar" class="panel active">Calendar ready.</div>
+  <div id="plan" class="panel">Plan ready.</div>
+  <div id="portfolio" class="panel">Portfolio ready.</div>
+  <div id="research" class="panel">Research ready.</div>
+  <div id="backup" class="panel">Backup ready.</div>
+  <script>
+    const buttons = document.querySelectorAll('.tabs button');
+    const panels = document.querySelectorAll('.panel');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
